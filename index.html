@@ -138,16 +138,48 @@ img,video{-webkit-user-drag:none}
 .wv i{flex:1;min-width:2px;max-width:4px;border-radius:2px;background:currentColor;opacity:.35}
 .wv i.on{opacity:1}
 .vt{font-size:.75rem;opacity:.9;min-width:2.2rem;text-align:end}
-#perm{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
-#perm .sheet{width:100%;max-width:30rem;background:var(--card);border-radius:1rem 1rem 0 0;padding:1.2rem 1.2rem calc(1.2rem + env(safe-area-inset-bottom,0px))}
-#perm h3{margin:0 0 .3rem;font:700 1.4rem "Aref Ruqaa","Amiri",serif}
-#perm p{margin:0 0 .6rem;color:var(--mute);font-size:.9rem}
+#perm,#shr{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+#perm .sheet,#shr .sheet{width:100%;max-width:30rem;background:var(--card);border-radius:1rem 1rem 0 0;padding:1.2rem 1.2rem calc(1.2rem + env(safe-area-inset-bottom,0px))}
+#perm h3,#shr h3{margin:0 0 .3rem;font:700 1.4rem "Aref Ruqaa","Amiri",serif}
+#perm p,#shr p{margin:0 0 .6rem;color:var(--mute);font-size:.9rem}
 .prow{display:flex;align-items:center;gap:.7rem;padding:.7rem 0;border-top:1px solid var(--line)}
 .prow .pt{flex:1}
 .prow small{display:block;color:var(--mute);font-size:.8rem}
 .pok{color:#2e9e5b;font-weight:600}
 .pno{color:var(--mute);font-size:.8rem;max-width:9rem;text-align:end}
 #pclose{width:100%;margin-top:.8rem}
+.rq{border-inline-start:3px solid currentColor;background:rgba(127,127,127,.18);border-radius:.4rem;padding:.15rem .5rem;margin-bottom:.3rem;font-size:.85rem}
+.rq b{display:block}
+.rq span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:14rem}
+#rbar{display:flex;align-items:center;gap:.5rem;padding:.4rem .8rem;background:var(--card);border-top:1px solid var(--line)}
+#rbar .rq{flex:1;margin:0;min-width:0;color:var(--acc)}
+#rbar .rq span{color:var(--ink);max-width:none}
+#rcx{background:none!important;color:var(--ink)!important}
+.b.fl{animation:flb 1.2s}
+@keyframes flb{0%,60%{box-shadow:0 0 0 3px var(--acc)}100%{box-shadow:none}}
+.dm{font-style:italic;opacity:.75}
+#lbx{position:absolute;top:calc(.8rem + env(safe-area-inset-top,0px));inset-inline-end:.8rem;width:2.8rem;height:2.8rem;border-radius:50%;padding:0;display:grid;place-items:center;background:rgba(255,255,255,.2);color:#fff}
+#lbx svg{width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.shv{white-space:pre-wrap;word-break:break-all;max-height:30vh;overflow:auto;background:rgba(127,127,127,.12);padding:.5rem;border-radius:.5rem}
+#lp{position:fixed;inset:0;z-index:70;background:var(--bg);display:flex;flex-direction:column}
+#lmap{flex:1;min-height:0}
+.lbar{padding:.7rem;display:flex;flex-direction:column;gap:.5rem;background:var(--card);border-top:1px solid var(--line)}
+.lbar small{color:var(--mute)}
+#callui{position:fixed;inset:0;z-index:80;background:#120b1c;color:#fff;display:flex;flex-direction:column;align-items:center}
+#rv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+#callui.voice #rv{opacity:0;pointer-events:none}
+#lv{position:absolute;top:calc(1rem + env(safe-area-inset-top,0px));inset-inline-start:1rem;width:6.5rem;height:9rem;object-fit:cover;border-radius:.7rem;background:#222;z-index:2;transform:scaleX(-1)}
+#callui.voice #lv{display:none}
+.cinfo{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.5rem;margin-top:24vh;margin-bottom:auto;text-shadow:0 1px 4px #000}
+.cav{width:5rem;height:5rem;border-radius:50%;background:#1b1226;display:grid;place-items:center;border:2px solid #ff7a99}
+.cinfo b{font:700 1.6rem "Aref Ruqaa","Amiri",serif}
+#callui.video .cav{display:none}
+#callui.video .cinfo{margin-top:calc(1rem + env(safe-area-inset-top,0px))}
+.cbtns{position:relative;z-index:2;display:flex;gap:1.4rem;padding:1.5rem 1rem calc(2.2rem + env(safe-area-inset-bottom,0px))}
+.cb{width:3.8rem;height:3.8rem;border-radius:50%;padding:0;display:grid;place-items:center;background:rgba(255,255,255,.22);color:#fff}
+.cb svg{width:1.6rem;height:1.6rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cb.red{background:#e5392b}.cb.green{background:#2e9e5b}.cb.off{background:#fff;color:#111}
+#cend svg{transform:rotate(135deg)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -170,7 +202,8 @@ img,video{-webkit-user-drag:none}
   <p class="sub" style="margin:.8rem 0 0;font-size:1.2rem;color:var(--acc)">بقالنا مع بعض</p>
   <p class="ymd" id="ymd" style="margin-top:.2rem"></p>
   <p class="next" id="next"></p>
-
+</section>
+<section id="gpage" hidden>
   <h2>لقطاتنا</h2>
   <div class="gal" id="gal"></div>
   <div class="gform">
@@ -179,6 +212,8 @@ img,video{-webkit-user-drag:none}
     <p class="empty" id="gnote"></p>
   </div>
 
+</section>
+<section id="mpage" hidden>
   <h2>ذكرياتنا</h2>
   <div id="list"></div>
   <div class="field"><textarea id="mt" placeholder="اكتبوا لحظة حلوة عدّت عليكم" aria-label="ذكرى جديدة"></textarea></div>
@@ -189,11 +224,12 @@ img,video{-webkit-user-drag:none}
 <section id="chatpage" hidden>
   <div class="ch"><div class="av"><svg viewBox="10 20 80 66" width="20" height="17" aria-hidden="true"><path d="M50 85 C10 55 12 20 33 20 C43 20 50 28 50 34 C50 28 57 20 67 20 C88 20 90 55 50 85 Z" fill="#ff7a99"/></svg></div>
     <div class="ci"><div class="cn" id="cn">الشات</div><div class="cst" id="cst"></div></div>
-    <button id="gear" class="ic" type="button" aria-label="الأذونات"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="12" cy="5" r="1.6"/><circle class="f" cx="12" cy="12" r="1.6"/><circle class="f" cx="12" cy="19" r="1.6"/></svg></button></div>
+    <button id="callv" class="ic" type="button" aria-label="مكالمة صوتية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></button><button id="callc" class="ic" type="button" aria-label="مكالمة فيديو"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></button><button id="gear" class="ic" type="button" aria-label="الأذونات"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="12" cy="5" r="1.6"/><circle class="f" cx="12" cy="12" r="1.6"/><circle class="f" cx="12" cy="19" r="1.6"/></svg></button></div>
   <div class="streak off" id="streak" hidden><span class="fl" aria-hidden="true">🔥</span><div><b id="sn"></b><small id="sh"></small></div></div>
   <div class="msgs" id="msgs" aria-live="polite"></div>
   <p class="empty" id="cnote"></p>
-  <div class="amenu" id="amenu" hidden><button id="ap" type="button">🖼️ صورة أو فيديو</button><button id="af" type="button">📄 ملف</button><button id="al" type="button">📍 موقعي</button></div>
+  <div class="amenu" id="amenu" hidden><button id="ap" type="button">🖼️ صورة أو فيديو</button><button id="af" type="button">📄 ملف</button><button id="al" type="button">📍 موقعي</button><button id="ac" type="button">📋 لصق رابط منسوخ</button></div>
+  <div id="rbar" hidden><div class="rq"><b id="rn"></b><span id="rtx"></span></div><button id="rcx" class="ic" type="button" aria-label="إلغاء الرد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="cbar" id="cbar" hidden><button id="att" class="ic" type="button" aria-label="إرفاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><textarea id="ct" rows="1" placeholder="اكتب رسالة" aria-label="رسالة"></textarea><button id="mic" class="ic" type="button" aria-label="تسجيل صوتي"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button id="cs" type="button" hidden>ابعت</button></div>
   <div class="cbar" id="rec" hidden><button id="rx" class="ic" type="button" aria-label="إلغاء"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="rd">●</span><b id="rt">0:00</b><span style="flex:1"></span><button id="rs" type="button">ابعت</button></div>
   <div id="who" hidden><b>إنت مين؟</b><button id="iR" type="button">رورو</button><button id="iD" type="button">ديدو</button></div>
@@ -202,9 +238,23 @@ img,video{-webkit-user-drag:none}
 <nav id="nav">
   <button id="nh" class="act" type="button" onclick="location.hash='#home'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></button>
   <button id="nc" type="button" onclick="location.hash='#chat'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3L2 10.5l7 3 3 7z"/><path d="M22 3L9 13.5"/></svg><span>الشات</span><i id="nb" hidden></i></button>
+  <button id="ng" type="button" onclick="location.hash='#gallery'"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg><span>الصور</span></button>
+  <button id="nm" type="button" onclick="location.hash='#memories'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>الذكريات</span></button>
 </nav>
 <div id="perm" hidden><div class="sheet"><h3>الأذونات</h3><p>فعّل اللي محتاجه عشان الشات يشتغل كامل. الموبايل هيطلب تأكيدك مرة واحدة لكل حاجة.</p><div id="prows"></div><button id="pclose" type="button">تم</button></div></div>
-<div id="lb" hidden><img id="lbi" alt=""></div>
+<div id="callui" class="voice" hidden>
+  <video id="rv" autoplay playsinline></video><video id="lv" autoplay playsinline muted></video>
+  <div class="cinfo"><div class="cav"><svg viewBox="10 20 80 66" width="34" height="29" aria-hidden="true"><path d="M50 85 C10 55 12 20 33 20 C43 20 50 28 50 34 C50 28 57 20 67 20 C88 20 90 55 50 85 Z" fill="#ff7a99"/></svg></div><b id="cname"></b><span id="cstat"></span></div>
+  <div class="cbtns">
+    <button id="cmute" class="cb" type="button" aria-label="كتم"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <button id="ccam" class="cb" type="button" aria-label="الكاميرا"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></button>
+    <button id="cend" class="cb red" type="button" aria-label="إنهاء"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></button>
+    <button id="cacc" class="cb green" type="button" aria-label="رد" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></button>
+  </div>
+</div>
+<div id="lb" hidden><button id="lbx" type="button" aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img id="lbi" alt=""></div>
+<div id="shr" hidden><div class="sheet"><h3>تبعت ده في الشات؟</h3><p class="shv" id="shtx"></p><p id="shdbg"></p><div class="row"><button id="shy" type="button">ابعت</button><button id="shd" class="ghost" type="button">حطه في الكتابة</button><button id="shn" class="ghost" type="button">إلغاء</button></div></div></div>
+<div id="lp" hidden><div class="ch"><b>حدد الموقع اللي هتبعته</b></div><div id="lmap"></div><div class="lbar"><small id="lnote"></small><div class="row"><button id="lsend" type="button">ابعت الموقع ده</button><button id="lme" class="ghost" type="button">موقعي الحالي</button><button id="lcx" class="ghost" type="button">إلغاء</button></div></div></div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getDatabase, ref, push, set, get, onValue, onDisconnect, serverTimestamp, remove, query, orderByChild, limitToLast } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
@@ -227,7 +277,11 @@ function P(s){var p=s.split("-");return{y:+p[0],m:+p[1]-1,d:+p[2]}}
 function fmt(s){var p=String(s).split("-");return p.length===3?(+p[2])+"/"+(+p[1])+"/"+p[0]:s}
 function dim(y,m){return new Date(y,m+1,0).getDate()}
 function plural(n,one,two,many){return n===1?one:n===2?two:(n>=3&&n<=10?AR(n)+" "+many:AR(n)+" "+one)}
-function show(){$("home").hidden=location.hash==="#chat"}
+function pg(){var x=location.hash;return x==="#chat"?"chat":x==="#gallery"?"gallery":x==="#memories"?"mem":"home"}
+function setPages(){var p=pg();$("home").hidden=p!=="home";$("gpage").hidden=p!=="gallery";$("mpage").hidden=p!=="mem";$("chatpage").hidden=p!=="chat";
+  document.documentElement.classList.toggle("inchat",p==="chat");
+  [["nh","home"],["nc","chat"],["ng","gallery"],["nm","mem"]].forEach(function(a){$(a[0]).className=p===a[1]?"act":""})}
+function show(){setPages()}
 function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 
 var firebaseConfig = {
@@ -329,7 +383,7 @@ function tick(){var s=P(S.date),ms=Math.max(0,Date.now()-new Date(s.y,s.m,s.d).g
   var d=Math.floor(q/86400);$("days").textContent=AR(d);$("ld").textContent=AR(d);
   if(q%60===0)updateStreak();$("lh").textContent=AR(Math.floor(q%86400/3600));$("lm").textContent=AR(Math.floor(q%3600/60));$("ls").textContent=AR(q%60)}
 
-var ME=null,W="",OTH="",first=true,CHAT={},LD="",ALL=[],MS=0,OS=0,PRES=null,TYP=0,loaded=false,RT=false,pendingShare="",SK={},CK={},MC={},BU={};
+var ME=null,W="",OTH="",first=true,CHAT={},LD="",ALL=[],MS=0,OS=0,PRES=null,TYP=0,loaded=false,RT=false,pendingShare="",SK={},CK={},MC={},BU={},REPLY=null,SENDMSG=null,shareInfo=null,shareShown=false,IDBP=null,IOS=/iPad|iPhone|iPod/.test(navigator.userAgent);
 try{ME=localStorage.getItem("chat-me")}catch(e){}
 function setMe(n){ME=n;W=n==="رورو"?"r":"d";OTH=W==="r"?"d":"r"}
 if(ME)setMe(ME);
@@ -363,12 +417,17 @@ function linkify(p,text){
     if(!fl)fl=m[0];last=re.lastIndex}
   if(last<text.length)p.appendChild(document.createTextNode(text.slice(last)));
   return fl}
-function media(mid){return MC[mid]||(MC[mid]=get(ref(db,"media/"+mid)).then(function(s){return s.val()}))}
+function idb(){return IDBP||(IDBP=new Promise(function(res,rej){var r=indexedDB.open("yomna",1);r.onupgradeneeded=function(){r.result.createObjectStore("m")};r.onsuccess=function(){res(r.result)};r.onerror=rej}))}
+function idbGet(k){return idb().then(function(d){return new Promise(function(res){var q=d.transaction("m").objectStore("m").get(k);q.onsuccess=function(){res(q.result)};q.onerror=function(){res(null)}})}).catch(function(){return null})}
+function idbSet(k,v){return idb().then(function(d){d.transaction("m","readwrite").objectStore("m").put(v,k)}).catch(function(){})}
+function media(mid){return MC[mid]||(MC[mid]=idbGet(mid).then(function(c){if(c)return c;return get(ref(db,"media/"+mid)).then(function(s){var v=s.val();if(v)idbSet(mid,v);return v})}))}
 function blobOf(mid){return BU[mid]||(BU[mid]=media(mid).then(function(u){return u?fetch(u).then(function(r){return r.blob()}).then(function(b){return URL.createObjectURL(b)}):""}).catch(function(){return ""}))}
 function openLb(u){$("lbi").src=u;$("lb").hidden=false}
 function btn(text,href){var a=document.createElement("a");a.className="lk";a.textContent=text;if(href){a.href=href;a.target="_blank";a.rel="noopener noreferrer"}return a}
 function bubble(x){
   var mine=x.from===ME,b=document.createElement("div");b.className="b"+(mine?" me":"");b.dataset.ts=x.ts;b.dataset.k=x.k;
+  if(x.re){var q=document.createElement("div");q.className="rq";var qn=document.createElement("b");qn.textContent=x.re.f;var qt=document.createElement("span");qt.textContent=x.re.t;q.appendChild(qn);q.appendChild(qt);
+    q.onclick=function(e){e.stopPropagation();var o=document.querySelector('.b[data-k="'+x.re.k+'"]');if(o){o.scrollIntoView({block:"center",behavior:"smooth"});o.classList.add("fl");setTimeout(function(){o.classList.remove("fl")},1200)}};b.appendChild(q)}
   var t=x.type||"t";
   if(t==="t"){
     var p=document.createElement("p"),l=linkify(p,x.text||"");b.appendChild(p);
@@ -376,15 +435,17 @@ function bubble(x){
   else if(t==="img"){var im=document.createElement("img");im.className="mi";im.alt="صورة";b.appendChild(im);blobOf(x.mid).then(function(u){im.src=u;im.onclick=function(){openLb(u)}})}
   else if(t==="vid"){var v=document.createElement("video");v.className="mi";v.controls=true;v.playsInline=true;v.preload="metadata";b.appendChild(v);blobOf(x.mid).then(function(u){v.src=u+"#t=0.1"})}
   else if(t==="aud"){b.appendChild(voice(x))}
+  else if(t==="del"){var d0=document.createElement("p");d0.className="dm";d0.textContent="🚫 الرسالة دي اتمسحت";b.appendChild(d0)}
   else if(t==="file"){
     var s=document.createElement("p");s.textContent="📄 "+(x.name||"ملف")+(x.size?" ("+Math.max(1,Math.round(x.size/1024))+" ك.ب)":"");b.appendChild(s);
     var d=btn("تحميل");d.href="#";d.onclick=function(e){e.preventDefault();blobOf(x.mid).then(function(u){var q=document.createElement("a");q.href=u;q.download=x.name||"file";document.body.appendChild(q);q.click();q.remove()})};b.appendChild(d)}
   else if(t==="loc"){
     var s2=document.createElement("p");s2.textContent="📍 موقعي";b.appendChild(s2);
-    b.appendChild(btn("افتح الخريطة ↗","https://www.google.com/maps?q="+x.lat+","+x.lng))}
+    b.appendChild(btn(IOS?"افتح في خرايط أبل ↗":"افتح في خرايط جوجل ↗",mapUrl(x.lat,x.lng)))}
   var acts=document.createElement("div");acts.className="acts";
   if(t==="t"){var cp=document.createElement("button");cp.type="button";cp.className="cp";cp.textContent="نسخ";cp.onclick=function(e){e.stopPropagation();copyText(x.text||"",cp)};acts.appendChild(cp)}
-  if(mine){var dl=document.createElement("button");dl.type="button";dl.className="cp dl";dl.textContent="حذف";var armed=false;
+  if(t!=="del"){var rp=document.createElement("button");rp.type="button";rp.className="cp";rp.textContent="رد";rp.onclick=function(e){e.stopPropagation();setReply(x)};acts.insertBefore(rp,acts.firstChild)}
+  if(mine&&t!=="del"){var dl=document.createElement("button");dl.type="button";dl.className="cp dl";dl.textContent="حذف";var armed=false;
     dl.onclick=function(e){e.stopPropagation();if(!armed){armed=true;dl.textContent="تأكيد الحذف؟";return}deleteMsg(x)};acts.appendChild(dl)}
   if(acts.children.length){b.appendChild(acts);
     b.onclick=function(e){if(e.target.closest("a,button,video,img,.vp"))return;b.classList.toggle("sel")};
@@ -396,13 +457,14 @@ function updTicks(){
   [].forEach.call(document.querySelectorAll(".b.me"),function(b){
     var k=b.querySelector(".tk"),s=OS>=+b.dataset.ts;if(k){k.textContent=s?"✓✓":"✓";k.className="tk"+(s?" seen":"")}})}
 function updBadge(){
-  var n=0;ALL.forEach(function(x){if(x.from!==ME&&x.ts>MS)n++});
+  var n=0;ALL.forEach(function(x){if(x.from!==ME&&x.ts>MS&&x.type!=="del")n++});
   var b=$("nb");b.hidden=!(n>0&&location.hash!=="#chat");b.textContent=n>9?"9+":n}
 function markSeen(){
   if(!db||!ME||document.hidden||location.hash!=="#chat")return;
   var last=0;ALL.forEach(function(x){if(x.from!==ME&&x.ts>last)last=x.ts});
   if(last>MS){MS=last;set(ref(db,"seen/"+W),last).catch(function(){});updBadge()}}
 function notify(x){
+  if(x.type==="del")return;
   if(typeof Notification==="undefined"||Notification.permission!=="granted")return;
   var names={img:"صورة",vid:"فيديو",aud:"رسالة صوتية",file:"ملف",loc:"موقع"};
   var o={body:x.type&&x.type!=="t"?"📎 "+names[x.type]:(x.text||""),icon:"icon-192.png",tag:"chat",renotify:true};
@@ -411,7 +473,7 @@ function notify(x){
 function addMsgs(arr,quiet){
   var box=$("msgs"),low=box.scrollHeight-box.scrollTop-box.clientHeight<140,mine=false,fresh=[],ph=box.querySelector(".ph");
   arr.forEach(function(x){
-    if(CHAT[x.k])return;CHAT[x.k]=1;
+    if(CHAT[x.k]){if(x.type==="del"&&CHAT[x.k]!=="del"){var od=box.querySelector('.b[data-k="'+x.k+'"]');if(od)od.replaceWith(bubble(x));CHAT[x.k]="del"}return}CHAT[x.k]=x.type||"t";
     if(ph){ph.remove();ph=null}
     var d=dkey(x.ts);if(d!==LD){LD=d;var v=document.createElement("div");v.className="dv";v.textContent=dl(x.ts);box.appendChild(v)}
     box.appendChild(bubble(x));
@@ -437,20 +499,120 @@ function startRealtime(){
   onValue(ref(db,"typing/"+OTH),function(s){TYP=s.val()||0;renderStatus()});
   onValue(ref(db,"seen/"+OTH),function(s){OS=s.val()||0;updTicks()});
   onValue(ref(db,"seen/"+W),function(s){MS=Math.max(MS,s.val()||0);updBadge()});
+  onValue(ref(db,"call"),function(s){onCall(s.val())});onValue(ref(db,"call/ice/"+OTH),onIce);
   setInterval(renderStatus,2500)}
-function applyShare(){if(pendingShare&&ME&&!$("ct").value){$("ct").value=pendingShare;pendingShare="";syncBtns();$("ct").focus()}}
+function applyShare(){
+  if(shareInfo&&ME&&!shareShown&&location.hash==="#chat"){
+    shareShown=true;$("shtx").textContent=shareInfo.txt||"(وصلت مشاركة من غير نص)";
+    $("shdbg").textContent=shareInfo.txt?"":"الحقول اللي وصلت: "+(shareInfo.keys||"مفيش");
+    $("shy").hidden=!shareInfo.txt;$("shd").hidden=!shareInfo.txt;$("shr").hidden=false}}
 function readShare(){
   var q=new URLSearchParams(location.search);if(q.get("share")!=="1")return;
-  var ti=q.get("title")||"",tx=q.get("text")||"",u=q.get("url")||"",parts=[];
-  [ti,tx,u].forEach(function(s){if(s&&parts.join("\n").indexOf(s)<0)parts.push(s)});
-  pendingShare=parts.join("\n").trim();
+  var parts=[];["title","text","url"].forEach(function(k){var s=q.get(k);if(s&&parts.join("\n").indexOf(s)<0)parts.push(s)});
+  shareInfo={txt:parts.join("\n").trim(),keys:Array.from(q.keys()).join(",")};
   history.replaceState(null,"",location.pathname+"#chat")}
 function route(){
   var c=location.hash==="#chat";
-  $("chatpage").hidden=!c;$("home").hidden=c;document.documentElement.classList.toggle("inchat",c);
-  $("nh").className=c?"":"act";$("nc").className=c?"act":"";
+  setPages();if(!c)window.scrollTo(0,0);
   if(c){setBar();applyShare();markSeen();firstPerm();var b=$("msgs");b.scrollTop=b.scrollHeight}
   updBadge()}
+function pv(x){var n={img:"📷 صورة",vid:"🎥 فيديو",aud:"🎤 رسالة صوتية",file:"📄 "+(x.name||"ملف"),loc:"📍 موقع",del:"🚫 رسالة محذوفة"};return x.type&&x.type!=="t"?n[x.type]:(x.text||"").slice(0,80)}
+function setReply(x){[].forEach.call(document.querySelectorAll(".b.sel"),function(e){e.classList.remove("sel")});REPLY={k:x.k,f:x.from,t:pv(x)};$("rn").textContent=x.from;$("rtx").textContent=REPLY.t;$("rbar").hidden=false;$("ct").focus()}
+function clearReply(){REPLY=null;$("rbar").hidden=true}
+function mapUrl(a,b){return IOS?"https://maps.apple.com/?ll="+a+","+b+"&q="+encodeURIComponent("الموقع"):"https://www.google.com/maps/search/?api=1&query="+a+","+b}
+var LM=null,LK=null,LC=null,LLOAD=null,LWID=0;
+function loadLeaflet(){return LLOAD||(LLOAD=new Promise(function(res,rej){
+  var c=document.createElement("link");c.rel="stylesheet";c.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";document.head.appendChild(c);
+  var s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";s.onload=res;s.onerror=function(){LLOAD=null;rej()};document.head.appendChild(s)}))}
+function stopLoc(){if(LWID&&navigator.geolocation)navigator.geolocation.clearWatch(LWID);LWID=0}
+function placeLoc(p){var ll=[p.coords.latitude,p.coords.longitude];LK.setLatLng(ll);if(LC)LC.remove();LC=L.circle(ll,{radius:p.coords.accuracy}).addTo(LM);LM.setView(ll,17);
+  $("lnote").textContent="الدقة تقريبًا ±"+Math.round(p.coords.accuracy)+" متر. لو المكان غلط اسحب الدبوس أو دوس على الخريطة."}
+function locate(){
+  stopLoc();
+  if(!navigator.geolocation){$("lnote").textContent="دوس على الخريطة وحدد المكان بإيدك.";return}
+  $("lnote").textContent="بحدد موقعك...";var best=null;
+  LWID=navigator.geolocation.watchPosition(function(p){if(!best||p.coords.accuracy<best.coords.accuracy){best=p;placeLoc(p)}if(p.coords.accuracy<=20)stopLoc()},
+    function(){stopLoc();$("lnote").textContent="مقدرتش أحدد موقعك. دوس على الخريطة وحدد المكان بإيدك."},{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+  setTimeout(stopLoc,15000)}
+async function openLoc(){
+  $("lp").hidden=false;$("lnote").textContent="بحمّل الخريطة...";
+  try{await loadLeaflet()}catch(e){$("lnote").textContent="الخريطة محتاجة نت. جرّب تاني.";return}
+  if(!LM){
+    LM=L.map("lmap").setView([30.04,31.23],5);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(LM);
+    LK=L.marker([30.04,31.23],{draggable:true}).addTo(LM);
+    LM.on("click",function(e){LK.setLatLng(e.latlng);$("lnote").textContent="اخترت نقطة على الخريطة."})}
+  setTimeout(function(){LM.invalidateSize()},60);locate()}
+function closeLoc(){stopLoc();$("lp").hidden=true}
+var ICE=[{urls:["stun:stun.l.google.com:19302","stun:stun1.l.google.com:19302"]}],TURN=[],CALL=null,ICEQ=[],ICEDONE={},RING=null;
+function cstat(s){$("cstat").textContent=s}
+function ringOff(){if(RING){clearInterval(RING.t);try{RING.ac&&RING.ac.close()}catch(e){}RING=null;if(navigator.vibrate)navigator.vibrate(0)}}
+function ringOn(){
+  ringOff();var ac=null,go=function(){};
+  try{ac=new (window.AudioContext||window.webkitAudioContext)();go=function(){var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=440;g.gain.value=.15;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.4)}}catch(e){}
+  go();RING={ac:ac,t:setInterval(function(){go();if(navigator.vibrate)navigator.vibrate([300,150,300])},2000)}}
+function openCall(kind,incoming){
+  $("callui").className=kind;$("callui").hidden=false;$("cname").textContent=othName();
+  $("cacc").hidden=!incoming;$("cmute").hidden=incoming;$("ccam").hidden=incoming||kind!=="video";
+  $("cmute").classList.remove("off");$("ccam").classList.remove("off")}
+function mkPC(stream){
+  var pc=new RTCPeerConnection({iceServers:ICE.concat(TURN)});CALL.pc=pc;
+  stream.getTracks().forEach(function(t){pc.addTrack(t,stream)});
+  pc.ontrack=function(e){var rv=$("rv");if(rv.srcObject!==e.streams[0])rv.srcObject=e.streams[0]};
+  pc.onicecandidate=function(e){if(!e.candidate||!CALL)return;var s=JSON.stringify(e.candidate.toJSON());if(CALL.ready)push(ref(db,"call/ice/"+W),s);else CALL.buf.push(s)};
+  pc.onconnectionstatechange=function(){
+    var s=pc.connectionState;
+    if(s==="connected"&&CALL&&!CALL.t0){var c=CALL;c.t0=Date.now();c.tm=setInterval(function(){cstat(mmss((Date.now()-c.t0)/1000))},1000);cstat("0:00")}
+    else if(s==="disconnected")cstat("الاتصال ضعيف...");
+    else if(s==="failed")endCall(true,"فشل الاتصال. النت ممكن مايكونش مناسب للمكالمة.")};
+  return pc}
+function flushIce(){if(!CALL||!CALL.pc||!CALL.rd)return;var q=ICEQ;ICEQ=[];q.forEach(function(s){try{CALL.pc.addIceCandidate(JSON.parse(s)).catch(function(){})}catch(e){}})}
+function onIce(snap){snap.forEach(function(c){if(!ICEDONE[c.key]){ICEDONE[c.key]=1;ICEQ.push(c.val())}});flushIce()}
+function sendBuf(){CALL.ready=true;CALL.buf.forEach(function(s){push(ref(db,"call/ice/"+W),s)});CALL.buf=[]}
+async function startCall(kind){
+  if(CALL||!db||!ME||typeof RTCPeerConnection==="undefined")return;
+  var st;
+  try{st=await navigator.mediaDevices.getUserMedia({audio:true,video:kind==="video"?{facingMode:"user"}:false})}catch(e){openPerm();return}
+  CALL={kind:kind,st:st,buf:[],ready:false,id:Date.now()};
+  $("lv").srcObject=st;openCall(kind,false);cstat("بيرن...");
+  var pc=mkPC(st);
+  try{
+    var off=await pc.createOffer();await pc.setLocalDescription(off);
+    await set(ref(db,"call"),{id:CALL.id,from:W,kind:kind,status:"ringing",offer:JSON.stringify(pc.localDescription)});
+    sendBuf();
+    var c=CALL;c.to=setTimeout(function(){if(CALL===c&&!c.answered)endCall(true,"مفيش رد.")},45000)}
+  catch(e){endCall(false,"")}}
+async function acceptCall(){
+  if(!CALL||!CALL.incoming||CALL.pc)return;ringOff();
+  var c=CALL,kind=c.kind,st;
+  try{st=await navigator.mediaDevices.getUserMedia({audio:true,video:kind==="video"?{facingMode:"user"}:false})}catch(e){openPerm();endCall(true,"");return}
+  c.st=st;$("lv").srcObject=st;$("cacc").hidden=true;$("cmute").hidden=false;$("ccam").hidden=kind!=="video";cstat("بيوصّل...");
+  var pc=mkPC(st);
+  try{
+    await pc.setRemoteDescription(JSON.parse(c.offer));c.rd=true;flushIce();
+    var an=await pc.createAnswer();await pc.setLocalDescription(an);
+    await set(ref(db,"call/answer"),JSON.stringify(pc.localDescription));await set(ref(db,"call/status"),"active");
+    sendBuf()}
+  catch(e){endCall(true,"")}}
+function endCall(tell,msg){
+  if(!CALL)return;var c=CALL;CALL=null;
+  ringOff();clearTimeout(c.to);clearInterval(c.tm);
+  try{c.pc&&c.pc.close()}catch(e){}
+  try{c.st&&c.st.getTracks().forEach(function(t){t.stop()})}catch(e){}
+  $("rv").srcObject=null;$("lv").srcObject=null;ICEQ=[];ICEDONE={};
+  if(tell&&db){set(ref(db,"call/status"),c.incoming&&!c.pc?"declined":"ended").catch(function(){});setTimeout(function(){remove(ref(db,"call")).catch(function(){})},1500)}
+  if(msg){cstat(msg);setTimeout(function(){if(!CALL)$("callui").hidden=true},1800)}else $("callui").hidden=true}
+function onCall(v){
+  if(!v){if(CALL)endCall(false,"");return}
+  if(v.from===W){
+    if(CALL&&v.answer&&!CALL.answered){CALL.answered=true;clearTimeout(CALL.to);var c0=CALL;c0.pc.setRemoteDescription(JSON.parse(v.answer)).then(function(){c0.rd=true;cstat("بيوصّل...");flushIce()}).catch(function(){})}
+    if(CALL&&(v.status==="ended"||v.status==="declined"))endCall(false,v.status==="declined"?"رفض المكالمة.":"");
+    return}
+  if(v.status==="ringing"&&!CALL&&v.id&&Date.now()-v.id<60000){
+    CALL={kind:v.kind,incoming:true,offer:v.offer,buf:[],ready:false,id:v.id};
+    openCall(v.kind,true);cstat(v.kind==="video"?"مكالمة فيديو...":"مكالمة صوتية...");ringOn();
+    if(document.hidden)notify({from:othName(),text:"بيتصل بيك ("+(v.kind==="video"?"فيديو":"صوت")+")"})}
+  else if(CALL&&CALL.incoming&&v.status==="ended")endCall(false,"")}
 var CURA=null;
 function mmss(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
 function voice(x){
@@ -480,7 +642,7 @@ function voice(x){
   return w}
 function deleteMsg(x){
   if(!db)return;
-  remove(ref(db,"chat/"+x.k)).catch(function(){});
+  set(ref(db,"chat/"+x.k),{from:x.from,ts:x.ts,type:"del"}).catch(function(){});
   if(x.mid)remove(ref(db,"media/"+x.mid)).catch(function(){})}
 function copyText(t,el){
   var done=function(){var o=el.textContent;el.textContent="اتنسخت ✓";setTimeout(function(){el.textContent=o},1300)};
@@ -492,11 +654,12 @@ async function askPerm(k){
   try{
     if(k==="n"){if(typeof Notification!=="undefined")await Notification.requestPermission()}
     else if(k==="m"){var s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(function(t){t.stop()})}
+    else if(k==="c"){var s2=await navigator.mediaDevices.getUserMedia({video:true});s2.getTracks().forEach(function(t){t.stop()})}
     else if(k==="l"){await new Promise(function(res,rej){navigator.geolocation.getCurrentPosition(res,rej,{timeout:15000})})}
   }catch(e){}
   drawPerm()}
 async function drawPerm(){
-  var rows=[["n","الإشعارات","عشان يجيلك تنبيه لما رسالة توصل","notifications"],["m","المايك","للرسايل الصوتية","microphone"],["l","الموقع","عشان تبعتلها مكانك (لازم الموقع يكون شغال في الموبايل)","geolocation"]];
+  var rows=[["n","الإشعارات","عشان يجيلك تنبيه لما رسالة توصل","notifications"],["m","المايك","للرسايل الصوتية والمكالمات","microphone"],["c","الكاميرا","للمكالمات بالفيديو","camera"],["l","الموقع","عشان تبعتلها مكانك (لازم الموقع يكون شغال في الموبايل)","geolocation"]];
   var box=$("prows");box.textContent="";
   for(var i=0;i<rows.length;i++){
     var r=rows[i],st=(r[0]==="n"&&typeof Notification!=="undefined")?(Notification.permission==="default"?"prompt":Notification.permission):await pstate(r[3]);
@@ -541,6 +704,7 @@ async function addMedia(){
 
 function initChat(){
   var note=$("cnote");
+  try{var cc=JSON.parse(localStorage.getItem("chat-cache")||"[]");if(cc.length){ALL=cc;addMsgs(cc,true)}}catch(e){}
   if(!db){note.textContent="تعذر الاتصال بقاعدة البيانات.";setBar();return}
   var dead=function(){note.textContent="الشات مش متاح دلوقتي، تأكد من قواعد Realtime Database."};
   function busy(s){note.textContent=s||""}
@@ -566,9 +730,8 @@ function initChat(){
     snap.forEach(function(c){var v=c.val();if(v&&v.ts){v.k=c.key;arr.push(v)}});
     arr.sort(function(a,b){return a.ts-b.ts});
     CK={};arr.forEach(function(v){if(v.from){var k=dkey(v.ts),w=v.from==="رورو"?"r":"d";(CK[k]=CK[k]||{})[w]=true}});
-    var ks={};arr.forEach(function(v){ks[v.k]=1});
-    [].forEach.call(document.querySelectorAll("#msgs .b[data-k]"),function(el){if(!ks[el.dataset.k]){delete CHAT[el.dataset.k];el.remove()}});
-    ALL=arr;updateStreak();addMsgs(arr,false);loaded=true;markSeen();updBadge();
+    ALL=arr;try{localStorage.setItem("chat-cache",JSON.stringify(arr.slice(-150)))}catch(e){}
+    updateStreak();addMsgs(arr,false);loaded=true;markSeen();updBadge();
   },dead);
 
   document.addEventListener("visibilitychange",function(){if(!document.hidden)markSeen()});
@@ -578,12 +741,13 @@ function initChat(){
   $("iR").onclick=function(){pick("رورو")};$("iD").onclick=function(){pick("ديدو")};
 
   function sendMsg(m){
-    m.from=ME;m.ts=Date.now();
+    m.from=ME;m.ts=Date.now();if(REPLY){m.re={k:REPLY.k,f:REPLY.f,t:REPLY.t};clearReply()}
     set(ref(db,"typing/"+W),0).catch(function(){});
     set(ref(db,"streak/"+dkey(m.ts)+"/"+W),true).catch(function(){});
     return push(ref(db,"chat"),m)}
+  SENDMSG=sendMsg;
   async function sendMedia(type,u,extra){
-    var r=await push(ref(db,"media"),u);
+    var r=await push(ref(db,"media"),u);idbSet(r.key,u);
     var m=extra||{};m.type=type;m.mid=r.key;await sendMsg(m)}
   function sendText(){
     var t=$("ct").value.trim();if(!t||!ME)return;
@@ -617,17 +781,10 @@ function initChat(){
   $("ff").onchange=function(){var f=this.files[0];this.value="";pickFile(f,true)};
   $("al").onclick=async function(){
     $("amenu").hidden=true;
-    if(!navigator.geolocation){busy("الموبايل ده مش بيدعم الموقع.");return}
     if(await pstate("geolocation")==="denied"){openPerm();return}
-    busy("بجيب موقعك...");
-    function ok(p){busy("");sendMsg({type:"loc",lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6)}).catch(function(e){busy("الموقع ماتبعتش: "+((e&&e.message)||e))})}
-    function bad(e){
-      if(e&&e.code===1){busy("");openPerm();return}
-      busy(e&&e.code===2?"مقدرتش أحدد موقعك. شغّل الموقع (GPS) في الموبايل وجرّب تاني.":"تحديد الموقع اتأخر. جرّب تاني.")}
-    navigator.geolocation.getCurrentPosition(ok,function(e){
-      if(e&&e.code===1){bad(e);return}
-      navigator.geolocation.getCurrentPosition(ok,bad,{enableHighAccuracy:false,timeout:15000,maximumAge:600000})
-    },{enableHighAccuracy:true,timeout:8000})};
+    openLoc()};
+  $("lcx").onclick=closeLoc;$("lme").onclick=locate;
+  $("lsend").onclick=function(){if(!LK||!ME)return;var ll=LK.getLatLng();closeLoc();sendMsg({type:"loc",lat:+ll.lat.toFixed(6),lng:+ll.lng.toFixed(6)}).catch(function(e){busy("الموقع ماتبعتش: "+((e&&e.message)||e))})};
 
   var MR=null,chunks=[],rt0=0,rTimer=0,rCancel=false;
   async function startRec(){
@@ -649,7 +806,19 @@ function initChat(){
   $("mic").onclick=startRec;$("rx").onclick=function(){stopRec(true)};$("rs").onclick=function(){stopRec(false)};
 
   $("gear").onclick=openPerm;$("pclose").onclick=closePerm;
-  $("lb").onclick=function(){$("lb").hidden=true};
+  $("lb").onclick=function(){$("lb").hidden=true};$("lbx").onclick=function(e){e.stopPropagation();$("lb").hidden=true};
+  $("rcx").onclick=clearReply;
+  $("callv").onclick=function(){startCall("voice")};$("callc").onclick=function(){startCall("video")};
+  $("cacc").onclick=acceptCall;$("cend").onclick=function(){endCall(true,"")};
+  $("cmute").onclick=function(){if(!CALL||!CALL.st)return;var t=CALL.st.getAudioTracks()[0];if(t){t.enabled=!t.enabled;$("cmute").classList.toggle("off",!t.enabled)}};
+  $("ccam").onclick=function(){if(!CALL||!CALL.st)return;var t=CALL.st.getVideoTracks()[0];if(t){t.enabled=!t.enabled;$("ccam").classList.toggle("off",!t.enabled)}};
+  $("ac").onclick=function(){
+    $("amenu").hidden=true;
+    if(!navigator.clipboard||!navigator.clipboard.readText){busy("الموبايل ده مش بيسمح بقراءة المنسوخ.");return}
+    navigator.clipboard.readText().then(function(t){t=(t||"").trim();if(!t){busy("مفيش حاجة منسوخة.");return}shareInfo={txt:t.slice(0,2000),keys:"clipboard"};shareShown=false;applyShare()}).catch(function(){busy("مقدرتش أقرا المنسوخ. اسمح للتطبيق بالوصول للحافظة.")})};
+  $("shy").onclick=function(){$("shr").hidden=true;if(ME&&shareInfo)sendMsg({text:shareInfo.txt.slice(0,2000)});shareInfo=null};
+  $("shd").onclick=function(){$("shr").hidden=true;$("ct").value=shareInfo.txt;syncBtns();$("ct").focus();shareInfo=null};
+  $("shn").onclick=function(){$("shr").hidden=true;shareInfo=null};
 }
 load();
 $("md").value=today();
