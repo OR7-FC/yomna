@@ -414,6 +414,7 @@ img,video{-webkit-user-drag:none}
     <a class="plink" id="clk" target="_blank" rel="noopener noreferrer" hidden></a>
   </div>
   <button id="thmb" class="pedb" type="button">🎨 تخصيص الشات (ثيم وخط)</button>
+  <button id="bkb" class="pedb ghost" type="button">⬇ نسخة احتياطية من الشات</button>
   <div class="ctabs" id="ctabs"></div>
   <div id="cbody"></div>
 </div>
@@ -685,14 +686,18 @@ function notify(x){
   var o={body:x.type&&x.type!=="t"?"📎 "+names[x.type]:(x.text||""),icon:"icon-192.png",tag:"chat",renotify:true};
   var fb=function(){try{new Notification(x.from||"يومنا",o)}catch(e){}};
   if(navigator.serviceWorker&&navigator.serviceWorker.ready){navigator.serviceWorker.ready.then(function(r){r.showNotification(x.from||"يومنا",o)}).catch(fb)}else fb()}
+function failMsg(x,err){
+  try{console.error("msg render failed",x&&x.k,err)}catch(e){}
+  var n=$("cnote");if(n)n.textContent="تعذر عرض رسالة ("+((x&&x.type)||"نص")+"): "+((err&&err.message)||err);
+  var f=document.createElement("div");f.className="b"+(x&&x.from===ME?" me":"");f.textContent="⚠ رسالة تعذر عرضها";$("msgs").appendChild(f)}
 function addMsgs(arr,quiet){
   var box=$("msgs"),low=box.scrollHeight-box.scrollTop-box.clientHeight<140,mine=false,fresh=[],ph=box.querySelector(".ph");
-  arr.forEach(function(x){
+  arr.forEach(function(x){try{
     if(CHAT[x.k]){if(x.type==="del"&&CHAT[x.k]!=="del"){var od=box.querySelector('.b[data-k="'+x.k+'"]');if(od){var nb=bubble(x);od.replaceWith(nb);EL[x.k]=nb}CHAT[x.k]="del"}if(x.type!=="del"&&(x.ed||0)!==(EDV[x.k]||0)){var oe=EL[x.k];if(oe){var ne=bubble(x);oe.replaceWith(ne);EL[x.k]=ne;if(SEL.indexOf(x.k)>-1)ne.classList.add("selx")}EDV[x.k]=x.ed||0}if(EL[x.k]){EL[x.k].classList.toggle("pinned",!!x.pin);rxRow(EL[x.k],x)}return}CHAT[x.k]=x.type||"t";EDV[x.k]=x.ed||0;
     if(ph){ph.remove();ph=null}
     var d=dkey(x.ts);if(d!==LD){LD=d;var v=document.createElement("div");v.className="dv";v.textContent=dl(x.ts);box.appendChild(v)}
     var nb2=bubble(x);EL[x.k]=nb2;box.appendChild(nb2);
-    if(x.from===ME)mine=true;else fresh.push(x)});
+    if(x.from===ME)mine=true;else fresh.push(x)}catch(err){failMsg(x,err)}});
   if(!box.children.length){var e=document.createElement("p");e.className="empty ph";e.style.textAlign="center";e.textContent="ابدأوا الكلام هنا.";box.appendChild(e)}
   updTicks();if(IND&&IND.parentNode===box)box.appendChild(IND);
   if(first||low||mine)box.scrollTop=box.scrollHeight;
@@ -1215,6 +1220,16 @@ function doApplyTheme(){
   }
   TIMG=""}
 $("thmb").onclick=openThm;
+$("bkb").onclick=function(){
+  var b=this,t0=b.textContent;
+  if(!db){b.textContent="مفيش اتصال";setTimeout(function(){b.textContent=t0},2000);return}
+  b.textContent="جاري التجهيز...";
+  get(ref(db,"chat")).then(function(sn){
+    var blob=new Blob([JSON.stringify(sn.val()||{})],{type:"application/json"}),a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download="yomna-chat-backup-"+dkey(Date.now())+".json";
+    document.body.appendChild(a);a.click();a.remove();b.textContent="اتنزّلت ✓"})
+  .catch(function(){b.textContent="فشل التنزيل"})
+  .then(function(){setTimeout(function(){b.textContent=t0},2500)})};
 $("tt1").onclick=function(){TTAB=1;renderThm()};
 $("tt2").onclick=function(){TTAB=2;renderThm()};
 $("tap").onclick=doApplyTheme;
@@ -1288,7 +1303,10 @@ function initChat(){
     snap.forEach(function(c){var v=c.val();if(v&&v.ts){v.k=c.key;arr.push(v)}});
     arr.sort(function(a,b){return a.ts-b.ts});
     CK={};arr.forEach(function(v){if(v.from){var k=dkey(v.ts),w=v.from==="رورو"?"r":"d";(CK[k]=CK[k]||{})[w]=true}});
-    ALL=arr;try{localStorage.setItem("chat-cache",JSON.stringify(arr.slice(-150)))}catch(e){}
+    ALL=arr;
+    try{var oc=JSON.parse(localStorage.getItem("chat-cache")||"[]"),ol=oc.length?oc[oc.length-1].ts:0,nl=arr.length?arr[arr.length-1].ts:0;
+      if(ol>nl+1000&&!localStorage.getItem("chat-cache-lost"))localStorage.setItem("chat-cache-lost",JSON.stringify(oc))}catch(e){}
+    try{localStorage.setItem("chat-cache",JSON.stringify(arr.slice(-150)))}catch(e){}
     updateStreak();addMsgs(arr,false);renderPins();if(SEL.length)selUpdate();loaded=true;markSeen();updBadge();
   },dead);
 
