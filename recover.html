@@ -12,6 +12,7 @@ button.g{background:#fff;color:#3b1f33;border:1px solid #ecd3dc}
 </style></head><body>
 <h1>استرجاع الرسايل من الموبايل</h1>
 <p>الصفحة دي بتقرا النسخة المحفوظة على الموبايل ده (آخر 150 رسالة اتحمّلت)، وتقدر تنزّلها أو ترجّع اللي ناقص منها على Firebase. ما بتمسحش أي حاجة.</p>
+<div id="fb" style="background:#fff;border:1px solid #ecd3dc;border-radius:.8rem;padding:.8rem;margin:.8rem 0">بنفحص Firebase...</div>
 <div id="info">جاري القراءة...</div>
 <div id="list"></div>
 <p id="st"></p>
@@ -19,9 +20,10 @@ button.g{background:#fff;color:#3b1f33;border:1px solid #ecd3dc}
 <button id="rs" type="button">رجّع الرسايل الناقصة لـ Firebase</button>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getDatabase, ref, get, set } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+import { getDatabase, ref, get, set, remove } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 var cfg={apiKey:"AIzaSyBYhBAFCdiRr3iSRjhU0tYrjUbkatdLCDI",authDomain:"yomna-76ba4.firebaseapp.com",databaseURL:"https://yomna-76ba4-default-rtdb.firebaseio.com",projectId:"yomna-76ba4",appId:"1:290621329469:web:af526f9c1c0df283f15a54"};
 var $=function(i){return document.getElementById(i)};
+var DBI=null;function getDb(){return DBI||(DBI=getDatabase(initializeApp(cfg)))}
 function rd(k){try{var a=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(a)?a:[]}catch(e){return []}}
 var M={};
 rd("chat-cache-lost").concat(rd("chat-cache")).forEach(function(x){if(x&&x.k&&x.ts)M[x.k]=x});
@@ -36,6 +38,17 @@ function show(){
     var d=document.createElement("div"),t=x.type==="del"?"(رسالة ممسوحة)":x.text?x.text:"["+(x.type||"رسالة")+"]";
     d.textContent=x.from+": "+t.slice(0,120);var s=document.createElement("small");s.textContent=" · "+dt(x.ts);d.appendChild(s);l.appendChild(d)})}
 show();
+(async function(){
+  var p=$("fb");
+  try{
+    var db=getDb(),sn=await get(ref(db,"chat")),v=sn.val()||{},last=0,n=0;
+    Object.keys(v).forEach(function(k){if(v[k]&&v[k].ts){n++;if(v[k].ts>last)last=v[k].ts}});
+    var t="Firebase فيه "+n+" رسالة، وآخر واحدة: "+(last?dt(last):"—");
+    try{await set(ref(db,"chat/zz_diag"),{diag:1});await remove(ref(db,"chat/zz_diag"));t+="\nاختبار الكتابة: نجح ✓"}
+    catch(e){t+="\nاختبار الكتابة: فشل ❌ ("+(e&&e.code||e&&e.message||e)+")"}
+    p.style.whiteSpace="pre-line";p.textContent=t}
+  catch(e){p.textContent="مقدرتش أقرا من Firebase: "+(e&&e.code||e&&e.message||e)}
+})();
 $("dl").onclick=function(){
   var blob=new Blob([JSON.stringify(arr)],{type:"application/json"}),a=document.createElement("a");
   a.href=URL.createObjectURL(blob);a.download="yomna-local-messages.json";document.body.appendChild(a);a.click();a.remove()};
@@ -44,7 +57,7 @@ $("rs").onclick=async function(){
   if(!arr.length){st.textContent="مفيش حاجة أرجّعها.";return}
   b.disabled=true;st.textContent="بنقارن مع Firebase...";
   try{
-    var db=getDatabase(initializeApp(cfg)),sn=await get(ref(db,"chat")),have=sn.val()||{},miss=arr.filter(function(x){return !have[x.k]});
+    var db=getDb(),sn=await get(ref(db,"chat")),have=sn.val()||{},miss=arr.filter(function(x){return !have[x.k]});
     if(!miss.length){st.textContent="كل الرسايل دي موجودة أصلًا على Firebase. مفيش حاجة ناقصة.";b.disabled=false;return}
     st.textContent="بنرجّع "+miss.length+" رسالة...";
     for(var i=0;i<miss.length;i++){var o={},x=miss[i];for(var q in x)if(q!=="k")o[q]=x[q];await set(ref(db,"chat/"+x.k),o)}

@@ -352,6 +352,7 @@ img,video{-webkit-user-drag:none}
     <div class="row"><button id="ntc" type="button">Copy name</button><button id="ntx" class="ghost" type="button">Test notification</button></div>
     <p id="ntn"></p></div>
   <input type="file" id="pfile" accept="image/*" hidden>
+  <p class="empty" id="ver" style="text-align:center;font-size:.75rem;margin-top:1.4rem">Build 2026-12-20-d</p>
   <div id="pedsh" hidden><div class="sheet"><h3>Edit profile</h3>
     <div class="field"><textarea id="pbi" maxlength="150" placeholder="Bio (a few words about you)" aria-label="Bio"></textarea></div>
     <div class="field"><input id="pli" type="url" inputmode="url" placeholder="Link (optional)" aria-label="Link" dir="ltr"></div>
@@ -1323,7 +1324,8 @@ function initChat(){
     if(otherAway()&&Date.now()-LASTNT>6000){LASTNT=Date.now();ntfyPush(OTH,ME,"باعتلك رسالة 💌",4,["love_letter"])}
     var r=push(ref(db,"chat")),k=r.key;
     OUT[k]=m;saveOut();OUTB[k]=1;
-    return set(r,m).then(function(){delete OUT[k];delete OUTB[k];saveOut()},function(e){delete OUT[k];delete OUTB[k];saveOut();throw e})}
+    var tm=setTimeout(function(){busy("⏳ الرسالة لسه ماوصلتش للسيرفر. اتأكد من النت.")},4000);
+    return set(r,m).then(function(){clearTimeout(tm);delete OUT[k];delete OUTB[k];saveOut();if(note.textContent.indexOf("⏳")===0)busy("")},function(e){clearTimeout(tm);delete OUT[k];delete OUTB[k];saveOut();busy("❌ السيرفر رفض الرسالة: "+((e&&e.code)||(e&&e.message)||e));throw e})}
   SENDMSG=sendMsg;
   addEventListener("online",flushOut);
   flushOut();
@@ -1346,7 +1348,7 @@ function initChat(){
       update(ref(db,"chat/"+e.k),{text:t.slice(0,2000),ed:Date.now()}).catch(function(){busy("التعديل ماتحفظش. جرّب تاني.")});
       return}
     $("ct").value="";$("ct").style.height="auto";syncBtns();
-    sendMsg({text:t.slice(0,2000)}).catch(function(){busy("الرسالة ماتبعتتش. جرّب تاني.");$("ct").value=t;syncBtns()})}
+    sendMsg({text:t.slice(0,2000)}).catch(function(){if(note.textContent.indexOf("❌")!==0)busy("الرسالة ماتبعتتش. جرّب تاني.");$("ct").value=t;syncBtns()})}
   var lastT=0,tt=0;
   $("ct").oninput=function(){
     syncBtns();var e=$("ct");e.style.height="auto";e.style.height=Math.min(e.scrollHeight,110)+"px";
