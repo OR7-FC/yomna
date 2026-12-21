@@ -352,7 +352,7 @@ img,video{-webkit-user-drag:none}
     <div class="row"><button id="ntc" type="button">Copy name</button><button id="ntx" class="ghost" type="button">Test notification</button></div>
     <p id="ntn"></p></div>
   <input type="file" id="pfile" accept="image/*" hidden>
-  <p class="empty" id="ver" style="text-align:center;font-size:.75rem;margin-top:1.4rem">Build 2026-12-20-d</p>
+  <p class="empty" id="ver" style="text-align:center;font-size:.75rem;margin-top:1.4rem">Build 2026-12-20-e</p>
   <div id="pedsh" hidden><div class="sheet"><h3>Edit profile</h3>
     <div class="field"><textarea id="pbi" maxlength="150" placeholder="Bio (a few words about you)" aria-label="Bio"></textarea></div>
     <div class="field"><input id="pli" type="url" inputmode="url" placeholder="Link (optional)" aria-label="Link" dir="ltr"></div>
@@ -558,7 +558,7 @@ function tick(){var s=P(S.date),ms=Math.max(0,Date.now()-new Date(s.y,s.m,s.d).g
   var d=Math.floor(q/86400);$("days").textContent=AR(d);$("ld").textContent=AR(d);
   if(q%60===0)updateStreak();$("lh").textContent=AR(Math.floor(q%86400/3600));$("lm").textContent=AR(Math.floor(q%3600/60));$("ls").textContent=AR(q%60)}
 
-var ME=null,W="",OTH="",first=true,CHAT={},LD="",ALL=[],MS=0,OS=0,PRES=null,TYP=0,loaded=false,RT=false,pendingShare="",SK={},CK={},MC={},BU={},REPLY=null,SENDMSG=null,STARTEDIT=null,FLUSHOUT=null,EDV={},shareInfo=null,shareShown=false,IDBP=null,SEL=[],SELM=false,LP=0,LPF=false,LPT=0,SW=null,PI=0,EL={},IOS=/iPad|iPhone|iPod/.test(navigator.userAgent);
+var ME=null,W="",OTH="",first=true,CHAT={},LD="",ALL=[],MS=0,OS=0,PRES=null,TYP=0,loaded=false,RT=false,pendingShare="",SK={},CK={},MC={},BU={},REPLY=null,SENDMSG=null,STARTEDIT=null,FLUSHOUT=null,MAXTS=0,EDV={},shareInfo=null,shareShown=false,IDBP=null,SEL=[],SELM=false,LP=0,LPF=false,LPT=0,SW=null,PI=0,EL={},IOS=/iPad|iPhone|iPod/.test(navigator.userAgent);
 try{ME=localStorage.getItem("chat-me")}catch(e){}
 function setMe(n){ME=n;W=n==="رورو"?"r":"d";OTH=W==="r"?"d":"r"}
 if(ME)setMe(ME);
@@ -697,14 +697,14 @@ function addMsgs(arr,quiet){
     if(CHAT[x.k]){if(x.type==="del"&&CHAT[x.k]!=="del"){var od=box.querySelector('.b[data-k="'+x.k+'"]');if(od){var nb=bubble(x);od.replaceWith(nb);EL[x.k]=nb}CHAT[x.k]="del"}if(x.type!=="del"&&(x.ed||0)!==(EDV[x.k]||0)){var oe=EL[x.k];if(oe){var ne=bubble(x);oe.replaceWith(ne);EL[x.k]=ne;if(SEL.indexOf(x.k)>-1)ne.classList.add("selx")}EDV[x.k]=x.ed||0}if(EL[x.k]){EL[x.k].classList.toggle("pinned",!!x.pin);rxRow(EL[x.k],x)}return}CHAT[x.k]=x.type||"t";EDV[x.k]=x.ed||0;
     if(ph){ph.remove();ph=null}
     var d=dkey(x.ts);if(d!==LD){LD=d;var v=document.createElement("div");v.className="dv";v.textContent=dl(x.ts);box.appendChild(v)}
-    var nb2=bubble(x);EL[x.k]=nb2;box.appendChild(nb2);
+    var nb2=bubble(x);EL[x.k]=nb2;box.appendChild(nb2);if(x.ts>MAXTS)MAXTS=x.ts;
     if(x.from===ME)mine=true;else fresh.push(x)}catch(err){failMsg(x,err)}});
   if(!box.children.length){var e=document.createElement("p");e.className="empty ph";e.style.textAlign="center";e.textContent="ابدأوا الكلام هنا.";box.appendChild(e)}
   updTicks();if(IND&&IND.parentNode===box)box.appendChild(IND);
   if(first||low||mine)box.scrollTop=box.scrollHeight;
   first=false;
   if(!quiet&&loaded)fresh.forEach(function(x){if(document.hidden||location.hash!=="#chat")notify(x)})}
-function rebuild(){$("msgs").textContent="";CHAT={};EL={};LD="";first=true;addMsgs(ALL,true)}
+function rebuild(){$("msgs").textContent="";CHAT={};EL={};LD="";MAXTS=0;first=true;addMsgs(ALL,true)}
 function renderStatus(){
   var el=$("cst"),fem=ME==="رورو",age=Date.now()-Math.abs(TYP),ty=TYP>0&&age<8000,rc=TYP<0&&age<8000;
   showInd(ME&&db?(ty?1:rc?2:0):0);
@@ -1307,8 +1307,11 @@ function initChat(){
     ALL=arr;
     try{var oc=JSON.parse(localStorage.getItem("chat-cache")||"[]"),ol=oc.length?oc[oc.length-1].ts:0,nl=arr.length?arr[arr.length-1].ts:0;
       if(ol>nl+1000&&!localStorage.getItem("chat-cache-lost"))localStorage.setItem("chat-cache-lost",JSON.stringify(oc))}catch(e){}
-    try{localStorage.setItem("chat-cache",JSON.stringify(arr.slice(-150)))}catch(e){}
-    updateStreak();addMsgs(arr,false);renderPins();if(SEL.length)selUpdate();loaded=true;markSeen();updBadge();
+    try{localStorage.setItem("chat-cache",JSON.stringify(arr.slice(-300)))}catch(e){}
+    updateStreak();
+    var late=arr.some(function(v){return !CHAT[v.k]&&MAXTS&&v.ts<MAXTS-120000});
+    if(late)rebuild();else addMsgs(arr,false);
+    renderPins();if(SEL.length)selUpdate();loaded=true;markSeen();updBadge();
   },dead);
 
   document.addEventListener("visibilitychange",function(){if(!document.hidden)markSeen()});
