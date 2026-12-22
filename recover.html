@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>استرجاع الرسايل</title>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recover messages</title>
 <style>
 body{font-family:Cairo,Tahoma,sans-serif;background:#fbf3f5;color:#3b1f33;margin:0;padding:1rem;max-width:30rem;margin:0 auto;line-height:1.7}
 h1{font-size:1.3rem}button{font:inherit;padding:.7rem 1rem;border:0;border-radius:.8rem;background:#c2385a;color:#fff;width:100%;margin:.3rem 0}
@@ -10,14 +10,14 @@ button.g{background:#fff;color:#3b1f33;border:1px solid #ecd3dc}
 #list div{padding:.3rem 0;border-bottom:1px solid #f1e1e7}#list small{color:#8a6b7c}
 #st{margin:.6rem 0;font-weight:600}
 </style></head><body>
-<h1>استرجاع الرسايل من الموبايل</h1>
-<p>الصفحة دي بتقرا النسخة المحفوظة على الموبايل ده (آخر رسايل اتحمّلت)، وتقدر تنزّلها أو ترجّع اللي ناقص منها على Firebase. ما بتمسحش أي حاجة.</p>
-<div id="fb" style="background:#fff;border:1px solid #ecd3dc;border-radius:.8rem;padding:.8rem;margin:.8rem 0">بنفحص Firebase...</div>
-<div id="info">جاري القراءة...</div>
+<h1>Recover messages from this phone</h1>
+<p>This page reads the copy saved on this phone (the latest messages that were loaded). You can download it or restore anything missing to Firebase. It never deletes anything.</p>
+<div id="fb" style="background:#fff;border:1px solid #ecd3dc;border-radius:.8rem;padding:.8rem;margin:.8rem 0">Checking Firebase...</div>
+<div id="info">Reading...</div>
 <div id="list"></div>
 <p id="st"></p>
-<button id="dl" class="g" type="button">نزّل نسخة (JSON)</button>
-<button id="rs" type="button">رجّع الرسايل الناقصة لـ Firebase</button>
+<button id="dl" class="g" type="button">Download a copy (JSON)</button>
+<button id="rs" type="button">Restore missing messages to Firebase</button>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getDatabase, ref, get, set, remove } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
@@ -31,11 +31,11 @@ try{var ob=JSON.parse(localStorage.getItem("outbox")||"{}");Object.keys(ob).forE
 var arr=Object.keys(M).map(function(k){return M[k]}).sort(function(a,b){return a.ts-b.ts});
 function dt(ts){var d=new Date(ts),h=d.getHours();return d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()+" "+(h%12||12)+":"+String(d.getMinutes()).padStart(2,"0")+" "+(h<12?"AM":"PM")}
 function show(){
-  if(!arr.length){$("info").textContent="مفيش رسايل محفوظة على الموبايل ده.";return}
-  $("info").textContent="لقيت "+arr.length+" رسالة، من "+dt(arr[0].ts)+" لحد "+dt(arr[arr.length-1].ts)+".";
+  if(!arr.length){$("info").textContent="No saved messages on this phone.";return}
+  $("info").textContent="Found "+arr.length+" messages, from "+dt(arr[0].ts)+" to "+dt(arr[arr.length-1].ts)+".";
   var l=$("list");l.textContent="";
   arr.slice(-80).forEach(function(x){
-    var d=document.createElement("div"),t=x.type==="del"?"(رسالة ممسوحة)":x.text?x.text:"["+(x.type||"رسالة")+"]";
+    var d=document.createElement("div"),t=x.type==="del"?"(deleted message)":x.text?x.text:"["+(x.type||"message")+"]";
     d.textContent=x.from+": "+t.slice(0,120);var s=document.createElement("small");s.textContent=" · "+dt(x.ts);d.appendChild(s);l.appendChild(d)})}
 show();
 (async function(){
@@ -43,25 +43,25 @@ show();
   try{
     var db=getDb(),sn=await get(ref(db,"chat")),v=sn.val()||{},last=0,n=0;
     Object.keys(v).forEach(function(k){if(v[k]&&v[k].ts){n++;if(v[k].ts>last)last=v[k].ts}});
-    var t="Firebase فيه "+n+" رسالة، وآخر واحدة: "+(last?dt(last):"—");
-    try{await set(ref(db,"chat/zz_diag"),{diag:1});await remove(ref(db,"chat/zz_diag"));t+="\nاختبار الكتابة: نجح ✓"}
-    catch(e){t+="\nاختبار الكتابة: فشل ❌ ("+(e&&e.code||e&&e.message||e)+")"}
+    var t="Firebase has "+n+" messages. The latest one: "+(last?dt(last):"—");
+    try{await set(ref(db,"chat/zz_diag"),{diag:1});await remove(ref(db,"chat/zz_diag"));t+="\nWrite test: passed ✓"}
+    catch(e){t+="\nWrite test: failed ❌ ("+(e&&e.code||e&&e.message||e)+")"}
     p.style.whiteSpace="pre-line";p.textContent=t}
-  catch(e){p.textContent="مقدرتش أقرا من Firebase: "+(e&&e.code||e&&e.message||e)}
+  catch(e){p.textContent="Couldn't read from Firebase: "+(e&&e.code||e&&e.message||e)}
 })();
 $("dl").onclick=function(){
   var blob=new Blob([JSON.stringify(arr)],{type:"application/json"}),a=document.createElement("a");
   a.href=URL.createObjectURL(blob);a.download="yomna-local-messages.json";document.body.appendChild(a);a.click();a.remove()};
 $("rs").onclick=async function(){
   var st=$("st"),b=this;
-  if(!arr.length){st.textContent="مفيش حاجة أرجّعها.";return}
-  b.disabled=true;st.textContent="بنقارن مع Firebase...";
+  if(!arr.length){st.textContent="Nothing to restore.";return}
+  b.disabled=true;st.textContent="Comparing with Firebase...";
   try{
     var db=getDb(),sn=await get(ref(db,"chat")),have=sn.val()||{},miss=arr.filter(function(x){return !have[x.k]});
-    if(!miss.length){st.textContent="كل الرسايل دي موجودة أصلًا على Firebase. مفيش حاجة ناقصة.";b.disabled=false;return}
-    st.textContent="بنرجّع "+miss.length+" رسالة...";
+    if(!miss.length){st.textContent="All of these messages already exist on Firebase. Nothing is missing.";b.disabled=false;return}
+    st.textContent="Restoring "+miss.length+" messages...";
     for(var i=0;i<miss.length;i++){var o={},x=miss[i];for(var q in x)if(q!=="k")o[q]=x[q];await set(ref(db,"chat/"+x.k),o)}
-    st.textContent="تم. رجّعت "+miss.length+" رسالة. افتح الشات وشوفهم."}
-  catch(e){st.textContent="حصل خطأ: "+(e&&e.message||e)}
+    st.textContent="Done. Restored "+miss.length+" messages. Open the chat to see them."}
+  catch(e){st.textContent="Something went wrong: "+(e&&e.message||e)}
   b.disabled=false};
 </script></body></html>

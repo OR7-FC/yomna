@@ -1,9 +1,9 @@
 {
  "name": "يومنا",
  "short_name": "يومنا",
- "description": "صفحتنا أنا وأنتِ",
- "lang": "ar",
- "dir": "rtl",
+ "description": "Our own little place for two",
+ "lang": "en",
+ "dir": "ltr",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
