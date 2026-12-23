@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>يومنا</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -339,6 +339,11 @@ html.inchat #nav{display:none}
 #chatpage #cbar{padding:.3rem .5rem .5rem}
 #cbar .pill{border:0}
 #cbk{background:none;border:0;color:var(--ink);font-size:1.6rem;padding:0 .2rem;flex:none}
+#chatpage #cnote:empty{display:none}
+#chatpage #cnote{margin:0;padding:0 .8rem}
+#chatpage .ch{flex:none}
+html.kb #chatpage{padding-bottom:0}
+html.kb #chatpage #cbar{padding-bottom:.35rem}
 </style>
 </head>
 <body>
@@ -396,7 +401,7 @@ html.inchat #nav{display:none}
     <div class="row"><button id="ntc" type="button">Copy name</button><button id="ntx" class="ghost" type="button">Test notification</button></div>
     <p id="ntn"></p></div>
   <input type="file" id="pfile" accept="image/*" hidden>
-  <p class="empty" id="ver" style="text-align:center;font-size:.75rem;margin-top:1.4rem">Build 2026-12-22-h</p>
+  <p class="empty" id="ver" style="text-align:center;font-size:.75rem;margin-top:1.4rem">Build 2026-12-23-a</p>
   <div id="pedsh" hidden><div class="sheet"><h3>Edit profile</h3>
     <div class="field"><textarea id="pbi" maxlength="150" placeholder="Bio (a few words about you)" aria-label="Bio"></textarea></div>
     <div class="field"><input id="pli" type="url" inputmode="url" placeholder="Link (optional)" aria-label="Link" dir="ltr"></div>
@@ -1593,6 +1598,26 @@ setInterval(tick,1000);
 initChat();
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js").catch(function(){});
 setTimeout(function(){var s=$("splash");if(!s)return;s.classList.add("off");setTimeout(function(){s.remove()},1000)},2400);
+})();
+</script>
+<script>
+(function(){
+  var vv=window.visualViewport,pg=document.getElementById("chatpage"),full=0,wd=0;
+  if(!vv||!pg)return;
+  function fit(){
+    if(innerWidth!==wd){wd=innerWidth;full=0}
+    full=Math.max(full,vv.height);
+    var a=document.activeElement,kb=!!a&&a.id==="ct"&&full-vv.height>150&&vv.scale<1.05;
+    document.documentElement.classList.toggle("kb",kb);
+    var m=document.getElementById("msgs"),end=m.scrollHeight-m.scrollTop-m.clientHeight<120;
+    if(kb){pg.style.top=vv.offsetTop+"px";pg.style.height=vv.height+"px";pg.style.bottom="auto"}
+    else{pg.style.top=pg.style.height=pg.style.bottom=""}
+    if(kb&&end)requestAnimationFrame(function(){m.scrollTop=m.scrollHeight});
+  }
+  vv.addEventListener("resize",fit);vv.addEventListener("scroll",fit);
+  document.addEventListener("focusin",fit);
+  document.addEventListener("focusout",function(){setTimeout(fit,50)});
+  fit();
 })();
 </script>
 </body>
