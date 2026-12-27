@@ -351,6 +351,17 @@ html.kb #chatpage #cbar{padding-bottom:.35rem}
 #chatpage.thm-d .ch,#chatpage.thm-d .ch *{color:#fff}
 #chatpage.thm-l .ch,#chatpage.thm-l .ch *{color:#1b1226}
 #nav{background:var(--bg);border-top:0}
+#cbar .pill #ct{scrollbar-width:none}
+#cbar .pill #ct::-webkit-scrollbar{display:none}
+#chatpage{padding-bottom:0}
+#chatpage #cbar{padding-bottom:.15rem}
+#cbar #stk,#chatpage #stks{display:none!important}
+#fsbar{display:none}
+html.fs{padding-top:34px}
+html.fs #chatpage{top:34px}
+html.fs #fsbar{display:flex;position:fixed;top:0;left:0;right:0;height:34px;z-index:20;justify-content:space-between;align-items:center;padding:0 1.2rem;background:var(--bg);color:var(--ink);font:500 14px/1 Roboto,sans-serif;direction:ltr}
+#fsbar svg{height:14px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:middle}
+#fsbar .r{display:flex;align-items:center;gap:6px}
 </style>
 </head>
 <body>
@@ -408,7 +419,7 @@ html.kb #chatpage #cbar{padding-bottom:.35rem}
     <div class="row"><button id="ntc" type="button">Copy name</button><button id="ntx" class="ghost" type="button">Test notification</button></div>
     <p id="ntn"></p></div>
   <input type="file" id="pfile" accept="image/*" hidden>
-  <p class="empty" id="ver" style="text-align:center;font-size:.75rem;margin-top:1.4rem">Build 2026-12-27-a</p>
+  <p class="empty" id="ver" style="text-align:center;font-size:.75rem;margin-top:1.4rem">Build 2026-12-27-e</p>
   <div id="pedsh" hidden><div class="sheet"><h3>Edit profile</h3>
     <div class="field"><textarea id="pbi" maxlength="150" placeholder="Bio (a few words about you)" aria-label="Bio"></textarea></div>
     <div class="field"><input id="pli" type="url" inputmode="url" placeholder="Link (optional)" aria-label="Link" dir="ltr"></div>
@@ -525,7 +536,7 @@ function setPages(){var p=pg();if(p!=="chat"&&SEL.length)clearSel();$("home").hi
   [["nh","home"],["nc","chat"],["ng","gallery"],["nm","mem"],["np","profile"]].forEach(function(a){$(a[0]).className=p===a[1]?"act":""})}
 var WPC={};
 function wpColors(bg){
-  var u=bg.match(/url\("?(data:[^")]+)"?\)/);
+  var u=bg.match(/url\("?(data:image\/(?:jpeg|png|webp);base64,[^")]+)/);
   if(!u){var m=bg.match(/#[0-9a-f]{3,8}\b|rgb\([^)]*\)/gi);return m?[m[0],m[m.length-1]]:null}
   if(WPC.u===u[1])return WPC.c||null;
   WPC={u:u[1]};
@@ -1539,7 +1550,16 @@ function initChat(){
     var u=$("skc").toDataURL("image/webp",0.85).replace(";base64",";stk=1;base64");
     SK.unshift(u);SK=SK.slice(0,24);skStore();$("skm").hidden=true;skSend(u)};
   $("cbar").addEventListener("mousedown",function(e){if(e.target.closest("button"))e.preventDefault()});
-  $("stk").onclick=function(){$("ct").blur();$("amenu").hidden=true;skList();$("stks").hidden=!$("stks").hidden};
+  var stkAt=0;
+  function stkOpen(){
+    if(Date.now()-stkAt<700)return;stkAt=Date.now();
+    try{$("ct").blur();$("amenu").hidden=true;skList();var p=$("stks");p.hidden=!p.hidden;
+      $("cnote").textContent=p.hidden?"":"Stickers "+Math.round(p.getBoundingClientRect().height)}
+    catch(e){$("cnote").textContent="Sticker error: "+e.message}}
+  $("stk").onclick=stkOpen;
+  window.addEventListener("pointerup",function(e){
+    var b=$("stk"),r=b.getBoundingClientRect();
+    if(r.width&&!$("chatpage").hidden&&$("skm").hidden&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)stkOpen()},true);
   $("att").onclick=function(){$("stks").hidden=true;$("amenu").hidden=!$("amenu").hidden};
   $("ap").onclick=function(){$("amenu").hidden=true;$("fp").click()};
   $("af").onclick=function(){$("amenu").hidden=true;$("ff").click()};
@@ -1633,7 +1653,7 @@ setTimeout(function(){var s=$("splash");if(!s)return;s.classList.add("off");setT
     var a=document.activeElement,kb=!!a&&a.id==="ct"&&full-vv.height>150&&vv.scale<1.05;
     document.documentElement.classList.toggle("kb",kb);
     var m=document.getElementById("msgs"),end=m.scrollHeight-m.scrollTop-m.clientHeight<120;
-    if(kb){pg.style.top=vv.offsetTop+"px";pg.style.height=vv.height+"px";pg.style.bottom="auto"}
+    if(kb){pg.style.top=vv.offsetTop+(document.documentElement.classList.contains("fs")?34:0)+"px";pg.style.height=vv.height-(document.documentElement.classList.contains("fs")?34:0)+"px";pg.style.bottom="auto"}
     else{pg.style.top=pg.style.height=pg.style.bottom=""}
     if(kb&&end)requestAnimationFrame(function(){m.scrollTop=m.scrollHeight});
   }
@@ -1641,6 +1661,25 @@ setTimeout(function(){var s=$("splash");if(!s)return;s.classList.add("off");setT
   document.addEventListener("focusin",fit);
   document.addEventListener("focusout",function(){setTimeout(fit,50)});
   fit();
+})();
+</script>
+<div id="fsbar" aria-label="Status"><span id="fsTime"></span><span class="r"><span id="fsNet"></span><span id="fsBat" class="r"></span></span></div>
+<script>
+(function(){
+  var h=document.documentElement,bat=null,q=matchMedia("(display-mode: fullscreen)");
+  function $(i){return document.getElementById(i)}
+  function draw(){
+    h.classList.toggle("fs",q.matches);if(!q.matches)return;
+    $("fsTime").textContent=new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
+    var c=navigator.connection,t=!navigator.onLine?"x":c&&c.type==="cellular"?"m":"w";
+    $("fsNet").innerHTML=t==="x"?"No internet":t==="m"?'<svg viewBox="0 0 20 16"><path d="M6 14V2L2 6M14 2v12l4-4"/></svg>':'<svg viewBox="0 0 20 16"><path d="M2 6Q10 -1 18 6M5 9.5Q10 5.5 15 9.5M8.5 13Q10 11.5 11.5 13"/></svg>';
+    if(bat){var n=Math.round(bat.level*100),col=bat.charging?"#34c759":n<=20?"#ff3b30":"currentColor";
+      $("fsBat").innerHTML='<svg viewBox="0 0 30 16"><rect x="1" y="1" width="24" height="14" rx="4"/><path d="M28 5.5v5"/><rect x="4" y="4" width="'+(18*bat.level).toFixed(1)+'" height="8" rx="1" style="fill:'+col+';stroke:none"/></svg><span>'+n+'<small>%</small></span>'}
+    var m=h.classList.contains("inchat")?document.querySelector('meta[name="theme-color"]'):null;
+    var wp=m&&$("chatpage").style.background;
+    $("fsbar").style.background=wp?m.content:"";$("fsbar").style.color=wp?($("chatpage").classList.contains("thm-l")?"#1b1226":"#fff"):""}
+  if(navigator.getBattery)navigator.getBattery().then(function(b){bat=b;b.onlevelchange=b.onchargingchange=draw;draw()});
+  setInterval(draw,2000);addEventListener("online",draw);addEventListener("offline",draw);draw();
 })();
 </script>
 </body>
