@@ -344,6 +344,13 @@ html.inchat #nav{display:none}
 #chatpage .ch{flex:none}
 html.kb #chatpage{padding-bottom:0}
 html.kb #chatpage #cbar{padding-bottom:.35rem}
+#chatpage #stks{flex:none;height:16rem;max-height:40vh;overflow-y:auto;align-content:start}
+#chatpage #stks[hidden]{display:none}
+#chatpage #stks .skn{grid-column:1/-1;font-size:1rem;color:var(--acc);padding:.5rem}
+#chatpage.thm-d .ch,#chatpage.thm-l .ch{background:transparent;border-color:transparent}
+#chatpage.thm-d .ch,#chatpage.thm-d .ch *{color:#fff}
+#chatpage.thm-l .ch,#chatpage.thm-l .ch *{color:#1b1226}
+#nav{background:var(--bg);border-top:0}
 </style>
 </head>
 <body>
@@ -401,7 +408,7 @@ html.kb #chatpage #cbar{padding-bottom:.35rem}
     <div class="row"><button id="ntc" type="button">Copy name</button><button id="ntx" class="ghost" type="button">Test notification</button></div>
     <p id="ntn"></p></div>
   <input type="file" id="pfile" accept="image/*" hidden>
-  <p class="empty" id="ver" style="text-align:center;font-size:.75rem;margin-top:1.4rem">Build 2026-12-23-a</p>
+  <p class="empty" id="ver" style="text-align:center;font-size:.75rem;margin-top:1.4rem">Build 2026-12-27-a</p>
   <div id="pedsh" hidden><div class="sheet"><h3>Edit profile</h3>
     <div class="field"><textarea id="pbi" maxlength="150" placeholder="Bio (a few words about you)" aria-label="Bio"></textarea></div>
     <div class="field"><input id="pli" type="url" inputmode="url" placeholder="Link (optional)" aria-label="Link" dir="ltr"></div>
@@ -516,14 +523,25 @@ function setPages(){var p=pg();if(p!=="chat"&&SEL.length)clearSel();$("home").hi
   document.documentElement.classList.toggle("inchat",p==="chat");
   tint();
   [["nh","home"],["nc","chat"],["ng","gallery"],["nm","mem"],["np","profile"]].forEach(function(a){$(a[0]).className=p===a[1]?"act":""})}
+var WPC={};
+function wpColors(bg){
+  var u=bg.match(/url\("?(data:[^")]+)"?\)/);
+  if(!u){var m=bg.match(/#[0-9a-f]{3,8}\b|rgb\([^)]*\)/gi);return m?[m[0],m[m.length-1]]:null}
+  if(WPC.u===u[1])return WPC.c||null;
+  WPC={u:u[1]};
+  var im=new Image();im.onload=function(){
+    var c=document.createElement("canvas");c.width=c.height=20;var g=c.getContext("2d");g.drawImage(im,0,0,20,20);
+    WPC.c=[0,19].map(function(y){var d=g.getImageData(0,y,20,1).data,t=[0,0,0];for(var i=0;i<d.length;i+=4)for(var k=0;k<3;k++)t[k]+=d[i+k];
+      return "#"+t.map(function(v){return ("0"+Math.round(v/20*.7).toString(16)).slice(-2)}).join("")});
+    tint()};im.src=u[1];
+  return null}
 function tint(){
-  var on=pg()==="chat",c="";
-  if(on){var m=($("chatpage").style.background||"").match(/#[0-9a-f]{3,8}\b|rgb\([^)]*\)/gi);c=m?m[m.length-1]:""}
-  document.documentElement.style.background=document.body.style.background=c;
+  var c=pg()==="chat"?wpColors($("chatpage").style.background||""):null;
+  document.documentElement.style.background=document.body.style.background=c?c[1]:"";
   var t=document.querySelector('meta[name="theme-color"]');
   if(!t){t=document.createElement("meta");t.name="theme-color";document.head.appendChild(t)}
   if(!t.dataset.o)t.dataset.o=t.content||"#1b1226";
-  t.content=c||t.dataset.o}
+  document.querySelectorAll('meta[name="theme-color"]').forEach(function(x){if(!x.dataset.o)x.dataset.o=x.content;x.content=c?c[0]:x.dataset.o})}
 function show(){setPages()}
 function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 
@@ -1487,10 +1505,14 @@ function initChat(){
   function skSend(u){if(!ME)return;$("stks").hidden=true;sendMedia("img",u).catch(function(){busy("Wasn't sent. Try again.")})}
   function skList(){
     var p=$("stks");p.textContent="";
-    var n=document.createElement("button");n.type="button";n.textContent="➕";n.setAttribute("aria-label","New sticker");n.onclick=function(){$("skf").click()};p.appendChild(n);
+    var n=document.createElement("button");n.type="button";n.textContent="➕ New sticker";n.className="skn";n.setAttribute("aria-label","New sticker");n.onclick=function(){$("skf").click()};p.appendChild(n);
     SK.forEach(function(u,i){var b=document.createElement("button"),im=document.createElement("img");b.type="button";im.src=u;im.alt="Sticker";b.appendChild(im);
       b.onclick=function(){skSend(u)};
-      b.oncontextmenu=function(e){e.preventDefault();SK.splice(i,1);skStore();skList()};p.appendChild(b)})}
+      b.oncontextmenu=function(e){e.preventDefault();SK.splice(i,1);skStore();skList()};p.appendChild(b)});
+    "❤️ 😂 🥰 😘 😍 🥺 😭 😡 🙈 🤗 😴 🔥 💔 🌹 🫂 👀".split(" ").forEach(function(e){
+      var b=document.createElement("button");b.type="button";b.textContent=e;
+      b.onclick=function(){var c=document.createElement("canvas");c.width=c.height=256;var g=c.getContext("2d");g.font="200px sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(e,128,140);
+        skSend(c.toDataURL("image/webp",0.85).replace(";base64",";stk=1;base64"))};p.appendChild(b)})}
   function skDraw(){
     var c=$("skc"),g=c.getContext("2d");g.clearRect(0,0,384,384);g.save();g.beginPath();
     if(SKS===1)g.arc(192,192,192,0,7);
@@ -1516,7 +1538,8 @@ function initChat(){
   $("skok").onclick=function(){
     var u=$("skc").toDataURL("image/webp",0.85).replace(";base64",";stk=1;base64");
     SK.unshift(u);SK=SK.slice(0,24);skStore();$("skm").hidden=true;skSend(u)};
-  $("stk").onclick=function(){$("amenu").hidden=true;skList();$("stks").hidden=!$("stks").hidden};
+  $("cbar").addEventListener("mousedown",function(e){if(e.target.closest("button"))e.preventDefault()});
+  $("stk").onclick=function(){$("ct").blur();$("amenu").hidden=true;skList();$("stks").hidden=!$("stks").hidden};
   $("att").onclick=function(){$("stks").hidden=true;$("amenu").hidden=!$("amenu").hidden};
   $("ap").onclick=function(){$("amenu").hidden=true;$("fp").click()};
   $("af").onclick=function(){$("amenu").hidden=true;$("ff").click()};
